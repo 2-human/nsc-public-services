@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Hub</title>
+<title>North Star · HubSpot for debt-defense firms</title>
 <link rel="stylesheet" href="chassis/hub-core.css?v=40a17716c3">
 <link rel="stylesheet" href="chassis/hub-modules.css?v=7318e61759">
 </head>
@@ -33,19 +33,8 @@
   <div class="drawer-body" id="drawer-body"></div>
 </aside>
 <div class="hub-status" id="hub-status" role="status" aria-live="polite"></div>
-<main id="gate" hidden>
-  <form id="gate-form" autocomplete="off">
-    <h1 id="gate-title"></h1>
-    <p id="gate-prompt"></p>
-    <label for="gate-input" id="gate-label"></label>
-    <input id="gate-input" type="email" required autocomplete="email">
-    <button type="submit" disabled></button>
-    <p id="gate-msg" role="status" aria-live="polite"></p>
-    <button type="button" id="gate-out" hidden></button>
-  </form>
-</main>
-<script src="hub.config.js?v=4a02e2b5b2"></script>
+<script src="hub.config.js?v=c84f1fd9de"></script>
 <script src="chassis/hub-core.js?v=1951ff7e39"></script>
-<script src="chassis/gate-key.js?v=5d01e3fa06"></script>
+<script>Hub.boot();</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* North Star Communications: proposal hub built on the Merrowfield demo (hub-chassis 1.7.0, key-gated). Identity, look and
+/* North Star Communications: proposal hub built on the Merrowfield demo (hub-chassis 1.7.0). Public since 23 Dec 2026, no sign-in. Identity, look and
  * file lists only; every word is in data/content.js, data/try.js, data/media.js and data/ai.js. To send it to one firm by name, set `firm` in data/content.js. */
 window.HUB_CONFIG = {
   id: 'merrowfield-proposal', title: 'North Star · HubSpot for debt-defense firms', lang: 'en', locale: 'en-US', currency: 'USD',
@@ -9,21 +9,10 @@ window.HUB_CONFIG = {
   skin: 'skin.css?v=def47e12f7',
   storage: { prefix: 'merrowfield-proposal' },
   modules: [],
-  gate: { scripts: ['firebase-config.js?v=a6ac08f836', 'chassis/gate-store.js'], keyDoc: 'hubs/merrowfield-proposal/meta/gate', roles: ['admin', 'guest', 'prospect'] },
-  data: ['data/content.js', 'data/try.js', 'data/media.js', 'data/ai.js', 'data/site.js', 'data/shots.js'],
+  data: ['data/content.js?v=20041b5cff', 'data/try.js?v=2af626349c', 'data/media.js?v=0764eadbb2', 'data/ai.js?v=50458b695d', 'data/site.js?v=1d254d2aa5', 'data/shots.js?v=9551ab6af9'],
   dataOptional: [],
-  views: ['views.js', 'proto.js', 'media.js'],
+  views: ['views.js?v=2e0da5ecf9', 'proto.js?v=04ab4d58cb', 'media.js?v=8f0b7d3805'],
   labels: {
-    /* the sign-in page: the only words a signed-out visitor sees */
-    gateTitle: 'North Star Communications · Proposal',
-    gatePrompt: 'Sign in with the email address you were invited with. We send you a one-time link. Open it in this browser and the proposal opens.',
-    gateEmail: 'Your email', gateSend: 'Email me a sign-in link', gateSending: 'Sending…',
-    gateSent: 'Check your inbox for a sign-in link (look in spam if it does not arrive) and open it in this browser.',
-    gateNotListed: 'That address has not been invited yet.', gateSendFailed: 'The link could not be sent. Try again.',
-    gateLinkFailed: 'That sign-in link did not work. It may have expired or been used already. Ask for a new one below.',
-    gateNoAccess: 'Signed in as {email}, but this account has no access to the proposal.',
-    gateOpenFailed: 'The proposal could not be opened. Reload the page to try again.', gateUnavailable: 'The proposal is not available right now.',
-    gateSignOut: 'Sign out', gateSignedIn: 'Signed in as {email}', gateConfirmEmail: 'Confirm your email address to finish signing in',
     filter: 'Filter the menu'
   }
 };
