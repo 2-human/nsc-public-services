@@ -28,7 +28,7 @@
       { label: 'Introduction', route: '/media' }, { label: '1. Google ads', route: '/media/google' }, { label: '2. Facebook and Instagram ads', route: '/media/meta' },
       { label: '3. LinkedIn ads', route: '/media/linkedin' }, { label: '4. Posts and comments', route: '/media/social' },
       { label: '5. WhatsApp and Messenger', route: '/media/inbox' }, { label: '6. What the money brought', route: '/media/results' }] },
-    { id: 'ai', sec: 'Claude and AI agents', items: [
+    { id: 'ai', sec: 'AI apps and agents', items: [
       { label: 'Introduction', route: '/ai' }, { label: '1. Review the whole account', route: '/ai/review' }, { label: '2. Move from your current system', route: '/ai/move' },
       { label: '3. The Monday report', route: '/ai/morning' }, { label: '4. From a question to a page', route: '/ai/content' },
       { label: '5. A clean contact list', route: '/ai/cleanup' }, { label: '6. HubSpot\'s own agents', route: '/ai/agents' }] },
@@ -56,7 +56,7 @@
           part('Client care', 'Programs, debts and court dates', ['Records for programs, debts, program payments and client documents, all linked to the client' + ENT, 'A program board with ten stages and a debt board with nine', 'Answer deadlines, court dates and case details on each debt', 'Creditor pages with their negotiation rules', 'A client service board for requests, letters and cancellations'], '/journey/legal', 'Follow the legal team'),
           part('Your team', 'Screens and ready-made words', ['Nine record page layouts that show each team what it needs next', '27 saved lists, such as court cases by answer deadline and payment problems', '15 email templates and 14 short replies, from a missed call to a completed program', 'A quote template and an invoice layout in the firm\'s brand'], '/showcase', 'See the screens'),
           part('Management', 'Automation and reporting', ['Nine automations: new form inquiry, new chat, follow-up calls, welcome and check-ins, disputes, returned payments, pauses, cancellations and graduation', 'An intake dashboard with 13 reports, from ad source to first payment', 'A client dashboard with 10 reports on payments, debts, settlements and cancellations'], '/journey/management', 'See it as a managing partner'),
-          part('AI', 'Claude and HubSpot\'s agents', ['Claude connected to HubSpot, for account reviews, imports, weekly reports and page drafts', 'Breeze Assistant for summaries before a call and notes after it', 'Agents for one job each: answer a late chat, fill in a field, prepare a call', 'Your attorneys decide what AI may read, and a person approves what it does'], '/ai', 'See Claude and the agents at work')) +
+          part('AI', 'Your AI app and HubSpot\'s agents', ['The AI app of your choice, connected to HubSpot, for account reviews, imports, weekly reports and page drafts', 'Breeze Assistant for summaries before a call and notes after it', 'Agents for one job each: answer a late chat, fill in a field, prepare a call', 'Your attorneys decide what AI may read, and a person approves what it does'], '/ai', 'See the AI app and the agents at work')) +
         prose('<p>Behind these parts are about 180 fields made for debt-defense work, so your team does not have to invent them.</p><h2>What you can do with it</h2>') +
         table(['You want to', 'How the configuration helps', 'See it working'], [
           ['Put your budget where clients come from', 'Follow an inquiry from its ad to the agreement and the first payment. Compare sources by clients, not by clicks.', '<a href="#/journey/management">Managing partner and marketing</a>'],
@@ -68,15 +68,15 @@
           ['Keep every court date in view', 'One list shows open cases by answer deadline. The nearest deadline sits at the top of the client\'s page.', '<a href="#/journey/legal">Legal team</a>'],
           ['Prepare for a negotiation', 'Every debt, offer and creditor rule is on one screen, next to what the client has paid.', '<a href="#/journey/negotiator">Negotiator</a>'],
           ['Keep clients in the program', 'A returned payment creates follow-up work. A request to pause or cancel reaches the person who can help.', '<a href="#/journey/payment">A payment comes back</a>'],
-          ['Know what to change this week', 'Ask Claude to put ad costs beside signed agreements. It answers with reasons and a short list to approve.', '<a href="#/ai/morning">The Monday report</a> (simulated)'],
+          ['Know what to change this week', 'Ask your AI app to put ad costs beside signed agreements. It answers with reasons and a short list to approve.', '<a href="#/ai/morning">The Monday report</a> (simulated)'],
           ['Take small jobs off your team', 'HubSpot\'s agents summarize a client before a call, fill in fields and prepare the follow-up. People check and decide.', '<a href="#/ai/agents">HubSpot\'s own agents</a> (simulated)'],
           ['Answer a client in one call', 'Payments, debts, documents and past conversations are on one record.', '<a href="#/journey/service">Client service</a>']]) +
-        prose('<h2>What changes when it becomes yours</h2><ul><li><b>Your brand and words.</b> Logo, colors, disclosures, page copy and templates.</li><li><b>Your rules.</b> The states you serve, the debt amount you accept, your fees, your stages and your teams.</li><li><b>Your connections.</b> Phone lines, payment provider, e-signature, ad accounts, social pages and WhatsApp. These are added with you.</li><li><b>Your rules for AI.</b> What Claude and HubSpot\'s agents may read, and who approves their work.</li><li><b>Your clients.</b> Current clients and their debts, brought across.</li></ul>' +
+        prose('<h2>What changes when it becomes yours</h2><ul><li><b>Your brand and words.</b> Logo, colors, disclosures, page copy and templates.</li><li><b>Your rules.</b> The states you serve, the debt amount you accept, your fees, your stages and your teams.</li><li><b>Your connections.</b> Phone lines, payment provider, e-signature, ad accounts, social pages and WhatsApp. These are added with you.</li><li><b>Your rules for AI.</b> What your AI app and HubSpot\'s agents may read, and who approves their work.</li><li><b>Your clients.</b> Current clients and their debts, brought across.</li></ul>' +
           '<p>In the demo, the two inquiry automations are on. The other seven are built and switched off, because its clients are invented. We turn each one on with you, after your team has checked it.</p><h2>Where to go next</h2>') +
         grid(
           card('Try it', 'Use the website yourself', 'Six working prototypes. Fill in the form, talk to the chat, change the ad and watch what the firm learns.', '/try'),
           card('Follow it', 'Follow a person through HubSpot', 'Nine step-by-step journeys: three clients and the teams who look after them.', '/showcase'),
-          card('Ask it', 'Claude and AI agents', 'Five jobs we already do with Claude, and four for HubSpot\'s own agents.', '/ai'),
+          card('Ask it', 'AI apps and agents', 'Five jobs we already do with an AI app, and four for HubSpot\'s own agents.', '/ai'),
           card('Decide', 'What we would build', 'The configuration fitted to ' + yours + ', in seven phases.', '/scope'),
           card('Know us', 'Why North Star', 'We already do this work for a US consumer debt-defense law firm.', '/track-record')) +
         prose('<h2>Who built it</h2><p>We are North Star Communications. Throughout 2026 we have run marketing, landing pages, ads and lead handling for a US consumer debt-defense law firm. We know the work from the inside: the answer deadline that cannot slip, the caller who wants a person, the attorney whose time belongs to cases and not to data entry.</p>' +
@@ -108,11 +108,11 @@
         card('Service', 'Clients are looked after', 'Questions become requests with an owner and a status, next to the client\'s debts and payments.'),
         card('Reporting', 'See what produces clients', 'Inquiries by ad, agreements by stage, clients by status. Spend can follow the sources that bring clients, not clicks.'),
         card('One vendor', 'Less to maintain', 'One login for website, form, chat, client records and reports.'),
-        card('AI', 'Claude and agents can work with it', 'With everything in one place, Claude can review the account, compare ads with clients and draft pages. HubSpot\'s own agents take on small daily jobs.', '/ai')) +
+        card('AI', 'AI apps and agents can work with it', 'With everything in one place, the AI app of your choice can review the account, compare ads with clients and draft pages. HubSpot\'s own agents take on small daily jobs.', '/ai')) +
         prose('<h2>What to know before deciding</h2><ul><li>The full build uses HubSpot Enterprise, mainly for the custom records such as debts and program payments. A Professional setup is possible with fewer features. We mark the Enterprise items in the scope.</li>' +
           '<li>HubSpot lists debt collection and forgiveness among restricted uses for its own text messaging. We would confirm your eligibility with HubSpot before relying on it, or connect a texting tool.</li>' +
           '<li>Client money does not move through HubSpot. Your payment provider keeps doing that, and HubSpot keeps the record.</li>' +
-          '<li>AI needs rules before it needs access. Claude requires its own paid plan, HubSpot\'s agents use HubSpot credits, and your attorneys decide which client information either may read.</li>' +
+          '<li>AI needs rules before it needs access. Most AI apps need their own paid plan, HubSpot\'s agents use HubSpot credits, and your attorneys decide which client information either may read.</li>' +
           '<li>Your attorney-advertising and state disclosures stay as your team sets them. We build them into every page and template.</li></ul>'),
       next: [['/scope', 'What we would build']]
     },
@@ -126,10 +126,10 @@
         ['<b>4. Intake and agreements</b>', 'New inquiry automation, call lists, follow-up calls, qualification at your own threshold, agreement tracking through to the first payment', 'Intake team'],
         ['<b>5. Program, legal and service</b>', 'Debt and lawsuit tracking with answer deadlines, negotiation lists, creditor pages with their rules, returned-payment follow-up, client requests, check-in calls', 'Negotiators, legal, client service'],
         ['<b>6. Reporting and growth</b>', 'Dashboards for intake, clients and marketing; Google, Meta and LinkedIn ads connected, with their own forms; results sent back to the ad platforms; posts and comments in one place; a testing routine for ads and pages', 'Managing partner, marketing'],
-        ['<b>7. Claude and AI agents</b>', 'Written rules for what AI may read and do; Claude connected to HubSpot, with changes set to ask first; two or three agents tested with your team, with monthly limits; training for the people who use them', 'Managing partner, attorneys, every team']]) +
+        ['<b>7. AI apps and agents</b>', 'Written rules for what AI may read and do; the AI app of your choice connected to HubSpot, with changes set to ask first; two or three agents tested with your team, with monthly limits; training for the people who use them', 'Managing partner, attorneys, every team']]) +
         prose('<h2>Working in the demo today, and what we would add</h2><ul><li><b>Working now:</b> the 57-page website, the form, both chats, phone numbers by source, the two automations that turn a form or a chat into a lead and a call task, all records and stages, saved lists and dashboards.</li>' +
           '<li><b>Built, switched off:</b> seven more automations for follow-up calls, welcome and check-in calls, disputes, returned payments, pauses, cancellations and graduation. They stay off in the demo, because its clients are invented.</li>' +
-          '<li><b>Added with you:</b> real phone lines, your payment provider, e-signature, your ad accounts, social pages and WhatsApp number, and the people who answer. The <a href="#/media">simulations</a> show how these will work. Claude and HubSpot\'s agents are connected here too, and <a href="#/ai">six journeys</a> show what they do. A client portal, where clients see their own debts and payments, can follow later.</li></ul>' +
+          '<li><b>Added with you:</b> real phone lines, your payment provider, e-signature, your ad accounts, social pages and WhatsApp number, and the people who answer. The <a href="#/media">simulations</a> show how these will work. Your AI app and HubSpot\'s agents are connected here too, and <a href="#/ai">six journeys</a> show what they do. A client portal, where clients see their own debts and payments, can follow later.</li></ul>' +
           '<p>We work in short cycles: build, put it in front of real people, measure, keep what works. You see each piece in the account as it is built.</p>'),
       next: [['/next-steps', 'Next steps'], ['/showcase', 'See it in HubSpot']]
     },
@@ -204,7 +204,7 @@
         card('Conversion', 'Chat and testing', 'A chat on the landing pages, a follow-up chat on the thank-you page, and tests that are read only after enough people have seen them.'),
         card('Organic', 'Four platforms, every week', 'A posting program across Facebook, Instagram, LinkedIn and Nextdoor, with tracked links.'),
         card('Operations', 'CRM, reporting and a shared hub', 'A map of their CRM, a daily performance report, and a marketing hub where the firm reviews and approves every asset.'),
-        card('AI', 'Claude in daily use', 'Search-term reviews, reporting, page drafts and the move from old dashboards to HubSpot stages, each approved by a person.', '/ai')) +
+        card('AI', 'AI in daily use', 'Search-term reviews, reporting, page drafts and the move from old dashboards to HubSpot stages, each approved by a person.', '/ai')) +
         prose('<p>What carries over to ' + yours + ': the situations, the page structure, the testing discipline and the rules we keep for legal advertising copy. We help and pursue. We never promise outcomes.</p>'),
       next: [['/next-steps', 'Next steps'], ['/try', 'Try the website']]
     }

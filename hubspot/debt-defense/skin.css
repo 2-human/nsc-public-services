@@ -181,7 +181,7 @@ a.xl-card{display:block;text-decoration:none;color:inherit}a.xl-card:hover{borde
 @media (max-width:700px){.md-rec,.md-compose{grid-template-columns:1fr}.md-rec__l{border-right:0;border-bottom:1px solid var(--hub-line)}.md-inbox{grid-template-columns:1fr;height:auto}.md-inbox__m{height:400px}.md-inbox__r{border-left:0;border-top:1px solid var(--hub-line)}.md-bar{grid-template-columns:1fr;gap:3px}.md-tip{left:0}.md-q,.md-serp{padding-left:14px;padding-right:14px}.md-cal>div{min-height:60px;padding:4px}.md-cal span{font-size:10px;padding:3px}}
 @media (prefers-reduced-motion:reduce){.md *{transition:none!important}}
 
-/* Claude and AI agents: a conversation beside a HubSpot screen */
+/* AI apps and agents: a conversation beside a HubSpot screen */
 .md-guide .pt-strip{margin:0 0 12px}.md-guide .pt-btn+.pt-btn{margin-top:8px}
 .ai-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:stretch}
 .ai-win{display:flex;flex-direction:column}.ai-win .md-hub__bar{background:#8a4b32}.ai-win .md-hub__bar span{color:#f7e9e2}.ai-win .md-chat{min-height:300px;max-height:440px}.ai-win .md-b{max-width:90%}

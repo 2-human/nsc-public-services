@@ -1,4 +1,4 @@
-/* "Ads, social and messages" and "Claude and AI agents": simulated ads, native forms, posts, message threads, results and AI
+/* "Ads, social and messages" and "AI apps and agents": simulated ads, native forms, posts, message threads, results and AI
  * conversations. Layout and logic only: every word is in data/media.js and data/ai.js. The website that opens after a click is the real demo website, run by proto.js. Nothing is sent. */
 (function () {
   var H = Hub, esc = H.esc, kinds = {};
@@ -171,7 +171,7 @@
   };
 
   /* ---- a conversation with an AI assistant beside a HubSpot screen (words in data/ai.js) ---- */
-  kinds.claude = {
+  kinds.ai = {
     run: function (s, w) { return w.paths ? w.paths[s.path] : w; },
     start: function (s, w) { s.path = w.paths ? s.path || w.pick[0][0] : ''; s.at = 0; s.sel = {}; },
     /* the list a step refers to: its own, or the latest one before it */
@@ -194,7 +194,7 @@
       }).join('');
     },
     draw: function (el, s, w) {
-      var self = this, L = W().ai, run = this.run(s, w), steps = run.steps, st = steps[s.at], win = run.win || L.claude, end = s.at === steps.length - 1, log = '';
+      var self = this, L = W().ai, run = this.run(s, w), steps = run.steps, st = steps[s.at], win = run.win || L.app, end = s.at === steps.length - 1, log = '';
       steps.slice(0, s.at + 1).forEach(function (q, i) {
         var last = self.asked(s, steps, i - 1), n = self.count(s, steps, last);
         (q.say || []).forEach(function (m) {
@@ -217,7 +217,7 @@
   };
 
   /* ---- pages ---- */
-  var KIND = { google: 'ads', meta: 'ads', linkedin: 'ads', social: 'social', inbox: 'inbox', results: 'results', review: 'claude', move: 'claude', morning: 'claude', content: 'claude', cleanup: 'claude', agents: 'claude' };
+  var KIND = { google: 'ads', meta: 'ads', linkedin: 'ads', social: 'social', inbox: 'inbox', results: 'results', review: 'ai', move: 'ai', morning: 'ai', content: 'ai', cleanup: 'ai', agents: 'ai' };
   function page(key) {
     var w = W()[key], u = Object.assign({}, U(), w.ui);
     return '<div class="xl-page xl-page--wide"><p class="xl-eyebrow">' + esc(w.eyebrow) + '</p><h1>' + w.title + ' <span class="xl-badge md-sim">' + esc(u.sim) + '</span></h1><p class="lead">' + esc(w.lede) + '</p><div class="pt md" data-media="' + key + '">' +
