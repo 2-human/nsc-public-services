@@ -193,6 +193,9 @@ a.xl-card{display:block;text-decoration:none;color:inherit}a.xl-card:hover{borde
 .ai-proof{border-left:3px solid var(--hub-ink);padding-left:18px;margin:26px 0}.ai-pair+*,.md[data-media] .xl-st__key{margin-top:14px}.ai-proof h2{margin-top:0}
 @media (max-width:900px){.ai-pair{grid-template-columns:1fr;gap:12px}.ai-win .md-chat{min-height:120px;max-height:320px}}
 @media (min-width:900px){.xl-grid:has(>:nth-child(7):last-child)>:last-child{grid-column:1/-1}}
+/* Privacy and cookie links under Book a Call */
+.app-nav .xl-legal{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin:10px 0 0;font-size:12px}
+.app-nav .xl-legal a{color:inherit;text-underline-offset:3px}
 /* Book a Call: always in view at the foot of the menu, in the shape of the button on nsc.agency */
 .app-nav{display:flex;flex-direction:column;padding-bottom:0}
 .app-nav>*{flex:0 0 auto}

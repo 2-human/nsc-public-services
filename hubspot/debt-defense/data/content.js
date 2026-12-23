@@ -13,7 +13,7 @@
   var ENT = ' <span class="xl-badge">Enterprise</span>';
 
   /* the button at the foot of the menu, and the link on Next steps */
-  D.book = { url: 'https://nsc.agency/book-a-call', label: 'Book a Call', note: 'Opens the calendar in a new tab' };
+  D.book = { privacy: { label: 'Privacy policy', url: 'https://nsc.agency/privacy-policy.html' }, cookies: { label: 'Cookie settings', url: 'https://nsc.agency/cookie-policy.html#settings' }, url: 'https://nsc.agency/book-a-call', label: 'Book a Call', note: 'Opens the calendar in a new tab' };
   D.words = { enlarge: 'Enlarge', close: 'Close', where: 'Where:' };
 
   D.nav = [

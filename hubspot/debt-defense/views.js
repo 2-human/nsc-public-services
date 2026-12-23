@@ -75,7 +75,8 @@
     if (b.closest('.xl-st__nav')) root.querySelector('.xl-st__bar').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
   H.ready(function (data) {
-    var b = data.book; H.foot('<a class="xl-book" href="' + esc(b.url) + '" target="_blank" rel="noopener" title="' + esc(b.note) + '">' + esc(b.label) + '</a>');
+    var b = data.book; H.foot('<a class="xl-book" href="' + esc(b.url) + '" target="_blank" rel="noopener" title="' + esc(b.note) + '">' + esc(b.label) + '</a>' +
+      '<p class="xl-legal"><a href="' + esc(b.privacy.url) + '" target="_blank" rel="noopener">' + esc(b.privacy.label) + '</a> <a href="' + esc(b.cookies.url) + '" data-cookie-settings>' + esc(b.cookies.label) + '</a></p>');
     Object.keys(data.pages).forEach(function (route) { H.route(route, function () { return page(data.pages[route]); }); });
     Object.keys(data.journeys).forEach(function (route) { H.route(route, function () { return journey(data.journeys[route]); }); });
     Object.keys(data.tours || {}).forEach(function (route) { H.route(route, function () { return tour(data.tours[route]); }); });

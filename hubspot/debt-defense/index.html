@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Cookie consent: nothing is allowed until the visitor agrees. Must stay above Tag Manager. Banner: consent.js -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var m = document.cookie.match(/(?:^|; )nsc_consent=s([01])a([01])/), g = function (i) { return m && m[i] === '1' ? 'granted' : 'denied'; };
+    gtag('consent', 'default', { analytics_storage: g(1), ad_storage: g(2), ad_user_data: g(2), ad_personalization: g(2) });
+  })();
+</script>
+<script defer src="https://nsc.agency/consent.js"></script>
 <!-- Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPSKD927"></script>
 <script>
@@ -164,7 +174,7 @@
   <div class="drawer-body" id="drawer-body"></div>
 </aside>
 <div class="hub-status" id="hub-status" role="status" aria-live="polite"></div>
-<script src="hub.config.js?v=38c0e617f3"></script>
+<script src="hub.config.js?v=d0ef36759d"></script>
 <script src="chassis/hub-core.js?v=1951ff7e39"></script>
 <script>Hub.boot();</script>
 </body>
