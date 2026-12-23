@@ -47,7 +47,7 @@
       bar += '<div class="xl-st__band" style="flex-grow:' + b.stages.length + '"><div class="xl-st__bandlabel"><b>' + esc(b.label) + '</b> <span>' + esc(b.object) + '</span></div><div class="xl-st__segs">';
       b.stages.forEach(function (s) {
         n++;
-        bar += '<button type="button" class="xl-st__seg' + (s.end === 1 ? ' xl-st__seg--end' : '') + (n === 1 ? ' on' : '') + '" data-st="' + n + '" aria-controls="st-' + n + '" aria-pressed="' + (n === 1) + '"><i>' + n + '</i><span>' + esc(s.name) + '</span>' + (s.count != null ? '<em>' + esc(s.count) + '</em>' : '') + '</button>';
+        bar += '<button type="button" class="xl-st__seg' + (s.end === 1 ? ' xl-st__seg--end' : '') + (n === 1 ? ' on' : '') + '" data-st="' + n + '" data-track-label="' + esc(s.name) + '" aria-controls="st-' + n + '" aria-pressed="' + (n === 1) + '"><i>' + n + '</i><span>' + esc(s.name) + '</span>' + (s.count != null ? '<em>' + esc(s.count) + '</em>' : '') + '</button>';
         panels += '<section class="xl-st__panel" id="st-' + n + '"' + (n === 1 ? '' : ' hidden') + '><p class="xl-eyebrow">' + esc(b.label) + ' · ' + esc(L.stage) + ' ' + n + ' / TOTAL</p><h2>' + esc(s.name) + '</h2>' +
           '<dl class="xl-st__facts">' + ['means', 'next', 'owner'].map(function (k) { return s[k] ? '<dt>' + esc(L[k]) + '</dt><dd>' + esc(s[k]) + '</dd>' : ''; }).join('') +
           '<dt>' + esc(L.count) + '</dt><dd>' + esc(s.count) + ' ' + esc(s.count === 1 ? b.unit : b.units) + '</dd></dl>' +
@@ -58,7 +58,7 @@
     });
     panels = panels.replace(/TOTAL/g, n).replace('data-st="' + (n + 1) + '" data-last', 'data-st="' + (n + 1) + '" disabled');
     return '<div class="xl-page xl-page--wide"><p class="xl-eyebrow">' + esc(t.eyebrow) + '</p><h1>' + t.title + '</h1><p class="lead">' + t.lede + '</p>' +
-      '<div class="xl-st"><div class="xl-st__bar" role="group" aria-label="' + esc(L.bar) + '">' + bar + '</div><p class="xl-st__key">' + esc(L.key) + '</p>' + panels + '</div>' + (t.body || '') + next(t.next) + '</div>';
+      '<div class="xl-st"><div class="xl-st__bar" data-track-component="tabs:pipeline_stages" role="group" aria-label="' + esc(L.bar) + '">' + bar + '</div><p class="xl-st__key">' + esc(L.key) + '</p>' + panels + '</div>' + (t.body || '') + next(t.next) + '</div>';
   }
   H.xl = { shot: shot, next: next, blob: blob };
   document.addEventListener('click', function (e) {
@@ -72,6 +72,8 @@
     var k = b.getAttribute('data-st');
     root.querySelectorAll('.xl-st__seg').forEach(function (x) { var on = x.getAttribute('data-st') === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); if (on) x.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
     root.querySelectorAll('.xl-st__panel').forEach(function (x) { x.hidden = x.id !== 'st-' + k; });
+    var seg = root.querySelector('.xl-st__bar [data-st="' + k + '"]');   /* announced to nsc.agency/events.js */
+    if (window.nscTrack) nscTrack('change', seg, { element_type: 'tab', element_name: seg.getAttribute('data-track-label').toLowerCase().replace(/[^a-z0-9]+/g, '_'), element_position: +k });
     if (b.closest('.xl-st__nav')) root.querySelector('.xl-st__bar').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
   H.ready(function (data) {
