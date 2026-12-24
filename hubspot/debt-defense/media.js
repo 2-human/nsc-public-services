@@ -8,7 +8,7 @@
   function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function pic(name) { return H.xl.blob(window.HUB_DATA.site.images[name]); }
   function b(act, label, main) { return '<button type="button" class="pt-btn' + (main ? ' pt-btn--main' : '') + '" data-md="' + esc(act) + '">' + esc(label) + '</button>'; }
-  function card(title, body, on) { return '<div class="pt-card' + (on ? ' pt-card--on' : '') + '"><h3>' + esc(title) + '</h3>' + body + '</div>'; }
+  function card(title, body) { return '<div class="pt-card pt-lead"><h3>' + esc(title) + '</h3>' + body + '</div>'; }
   function p(t) { return '<p>' + esc(t) + '</p>'; }
   function av(t) { return '<span class="md-av" aria-hidden="true">' + esc(t.split(' ').map(function (x) { return x[0]; }).join('').slice(0, 2)) + '</span>'; }
   function logo() { return '<span class="md-av md-av--logo"><img src="' + pic('merrowfield-icon.png') + '" alt=""></span>'; }
@@ -81,8 +81,8 @@
       v.side = function () {
         var f = v.crm && v.crm.fields;
         if (f) s.crm = { name: [f.firstname, f.lastname].filter(Boolean).join(' ') || W().person.name, phone: f.phone, email: f.email, debt: f.total_debt ? money(f.total_debt) : f.chat_debt_range };
-        return strip(steps, s.at) + (v.crm ? card(steps[s.at + 1].title, p(steps[s.at + 1].text) + b('next', st.go, 1) + b('back', U().back), 1)
-          : card(st.title, p(st.text) + (v.busy ? '<p class="pt-say">' + esc(window.HUB_DATA.tryit.visit.playing) + '</p>' : P.btn('fill', window.HUB_DATA.tryit.visit.steps[1].buttons[0][1], 1)) + b('back', U().back)) + card(U().sources, '<dl class="pt-dl">' + w.labels.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>'));
+        return strip(steps, s.at) + (v.crm ? card(steps[s.at + 1].title, p(steps[s.at + 1].text) + b('next', st.go, 1) + b('back', U().back))
+          : card(st.title, p(st.text) + (v.busy ? '<p class="pt-say">' + esc(window.HUB_DATA.tryit.visit.playing) + '</p>' : P.btn('fill', window.HUB_DATA.tryit.visit.steps[1].buttons[0][1], 1)) + b('back', U().back)));
       };
       v.mount(); v.go(v.start);
     },
@@ -165,7 +165,7 @@
       var div = { cpc: 2, cpi: 3, cpa: 4 }[s.by], rows = w.rows.map(function (r) { return { r: r, v: r[1] / r[div] }; }).sort(function (a, z) { return a.v - z.v; }), top = rows[rows.length - 1].v;
       function val(v) { return s.by === 'cpc' ? '$' + v.toFixed(2) : money(v); }
       el.querySelector('.md-stage').innerHTML = '<div class="md-res"><p class="md-res__say" aria-live="polite">' + esc(w.say[s.by]) + '</p><h5>' + esc(w.chart) + '</h5><div class="md-bars">' + rows.map(function (x, i) { return '<div class="md-bar" tabindex="0"><span>' + esc(x.r[0]) + '</span><div><i style="width:' + (x.v / top * 100).toFixed(1) + '%"></i><b>' + val(x.v) + (i ? '' : ' <em>' + esc(w.low) + '</em>') + '</b></div><div class="md-tip" role="tooltip">' + w.head.slice(1, 5).map(function (h, j) { return '<span>' + esc(h) + '</span><b>' + (j ? x.r[j + 1].toLocaleString('en-US') : money(x.r[1])) + '</b>'; }).join('') + '</div></div>'; }).join('') + '</div>' +
-        '<table class="xl-table md-restable"><thead><tr>' + w.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (x) { return '<tr><td>' + esc(x.r[0]) + '</td><td>' + money(x.r[1]) + '</td><td>' + x.r[2].toLocaleString('en-US') + '</td><td>' + x.r[3] + '</td><td>' + x.r[4] + '</td><td>' + money(x.r[1] / x.r[4]) + '</td></tr>'; }).join('') + '</tbody></table><p class="md-fine">' + esc(w.sample) + '</p></div>';
+        '<p class="md-fine">' + esc(w.sample) + '</p></div>';
     },
     act: function (el, s, w, a, arg) { if (a === 'pick') s.by = arg; this.draw(el, s, w); }
   };
@@ -219,15 +219,15 @@
   /* ---- pages ---- */
   var KIND = { google: 'ads', meta: 'ads', linkedin: 'ads', social: 'social', inbox: 'inbox', results: 'results', review: 'ai', move: 'ai', morning: 'ai', content: 'ai', cleanup: 'ai', agents: 'ai' };
   function page(key) {
-    var w = W()[key], u = Object.assign({}, U(), w.ui);
-    return '<div class="xl-page xl-page--wide"><p class="xl-eyebrow">' + esc(w.eyebrow) + '</p><h1>' + w.title + ' <span class="xl-badge md-sim">' + esc(u.sim) + '</span></h1><p class="lead">' + esc(w.lede) + '</p><div class="pt md" data-media="' + key + '">' +
-      (w.pick ? '<h2 class="pt-h">' + esc(w.pickTitle) + '</h2><div class="pt-pick">' + w.pick.map(function (x, i) { return '<button type="button" class="pt-opt" data-md="pick:' + x[0] + '" aria-pressed="' + !i + '"><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></button>'; }).join('') + '</div>' : '') +
-      '<div class="' + (KIND[key] === 'ads' || key === 'social' ? 'pt-stage ' : '') + 'md-stage"></div><p class="xl-st__key">' + esc(u.safe) + '</p></div>' +
-      (w.proof ? '<div class="xl-prose ai-proof"><h2>' + esc(u.proof) + '</h2><p>' + esc(w.proof) + '</p></div>' : '') +
-      (w.compare ? '<div class="xl-prose"><h2>' + esc(u.compare) + '</h2></div><table class="xl-table md-cmp"><thead><tr>' + w.compare[0].map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + w.compare.slice(1).map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td>' + (i ? esc(c) : '<b>' + esc(c) + '</b>') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' : '') +
-      '<div class="xl-prose"><h2>' + esc(u.how) + '</h2></div><div class="xl-grid pt-how">' + w.how.map(function (x, i) { return '<div class="xl-card"><span class="xl-tag">' + (i + 1) + '</span><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div>'; }).join('') + '</div>' +
-      '<div class="xl-prose"><h2>' + esc(u.why) + '</h2><p>' + esc(w.why) + '</p>' + (w.note ? '<p class="xl-st__note">' + esc(w.note) + '</p>' : '') + '<h2>' + esc(u.needs) + '</h2><ul>' + w.needs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + (w.rules ? '<h2>' + esc(u.rules) + '</h2><p>' + esc(w.rules) + '</p>' : '') + '</div>' + H.xl.next(w.next) + '</div>';
+    var w = W()[key];
+    return '<div class="xl-page xl-page--wide">' + H.xl.head(esc(w.title) + ' <span class="xl-badge md-sim">' + esc(U().sim) + '</span>', esc(w.lede), H.xl.opener('more:' + key, window.HUB_DATA.words.about)) + '<div class="pt md" data-media="' + key + '">' +
+      (w.pick ? H.xl.pick('data-md', w.pickTitle, w.pick.map(function (x) { return ['pick:' + x[0], x[1]]; })) : '') +
+      '<div class="' + (KIND[key] === 'ads' || key === 'social' ? 'pt-stage ' : '') + 'md-stage"></div><p class="xl-st__key">' + esc((w.ui || U()).safe) + '</p></div>' + H.xl.foot(w.route) + '</div>';
   }
+  /* one more tab in the drawer: all numbers behind the results */
+  H.xl.tabs.results = function (w) {
+    return [window.HUB_DATA.words.numbers, w.rows.map(function (r) { return '<h3>' + esc(r[0]) + '</h3><dl class="xl-sides xl-sides--n">' + [money(r[1]), r[2].toLocaleString('en-US'), r[3], r[4], money(r[1] / r[4])].map(function (v, i) { return '<div><dt>' + esc(w.head[i + 1]) + '</dt><dd>' + esc(v) + '</dd></div>'; }).join('') + '</dl>'; }).join('') + '<p class="md-fine">' + esc(w.sample) + '</p>'];
+  };
   function on(el) { var key = el.getAttribute('data-media'); return { k: kinds[KIND[key]], s: el.__md, w: W()[key] }; }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-md]'), el = t && t.closest('.md'); if (!el || t.disabled) return;

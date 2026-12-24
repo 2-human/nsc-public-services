@@ -27,7 +27,7 @@
     var w = W().ui, me = this;
     this.root.innerHTML = '<div class="pt-dev"><div class="pt-bar"><i></i><i></i><i></i><span class="pt-url"></span>' +
       '<span class="pt-seg" role="group" aria-label="' + esc(w.screen) + '"><button type="button" data-pt="desktop">' + esc(w.desktop) + '</button><button type="button" data-pt="phone">' + esc(w.phone) + '</button></span>' +
-      '<span class="pt-seg" role="group" aria-label="' + esc(w.office) + '"><button type="button" data-pt="open">' + esc(w.open) + '</button><button type="button" data-pt="closed">' + esc(w.closed) + '</button></span>' +
+      (this.mode !== 'thanks' && this.mode !== 'formchat' ? '' : '<span class="pt-seg" role="group" aria-label="' + esc(w.office) + '"><button type="button" data-pt="open">' + esc(w.open) + '</button><button type="button" data-pt="closed">' + esc(w.closed) + '</button></span>') +
       '<button type="button" class="pt-reset" data-pt="reset">' + esc(w.reset) + '</button></div>' +
       '<div class="pt-view"><iframe title="' + esc(w.frame) + '"></iframe></div></div><aside class="pt-side" aria-live="polite"></aside>';
     this.frame = this.q('iframe');
@@ -82,7 +82,7 @@
   /* runs inside the frame once the site's own script has run */
   V.ready = function (win) {
     var me = this, d = win.document; this.win = win;
-    this.root.closest('.pt').querySelectorAll('.pt-grid [data-pt],.pt-tree [data-pt]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-pt') === 'go:' + me.path && !b.closest('.is-shared')); });
+    this.place();
     d.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
       var h = a.getAttribute('href'); e.preventDefault();
@@ -96,6 +96,13 @@
     this.chatWindow();
     if (this.onpage) { var f = this.onpage; this.onpage = null; f(); }
     this.panel();
+  };
+
+  /* marks the page on the screen, in the choices above it and in the drawer's list of all pages */
+  V.place = function () {
+    var me = this, top = this.mode === 'originals' ? this.page().canonical || this.path : homeOf(this.path);
+    this.root.closest('.pt').querySelectorAll('.pt-pick [data-pt^="go:"]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pt') === 'go:' + top); });
+    document.querySelectorAll('.pt-map [data-pt]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-pt') === 'go:' + me.path); });
   };
 
   /* ---- the chat window: plays the two chat scripts of the HubSpot account ---- */
@@ -222,7 +229,7 @@
   function source(v) { var s = v.win.MF.test.camp.utm_source; return W().sources[s] || W().sources.none; }
   function record(v) {
     var w = W(), r = w.record, c = v.crm;
-    if (!c) return '<div class="pt-card"><h3>' + esc(r.title) + '</h3><p>' + esc(v.sending ? r.sending : v.typing || v.busy ? r.typing : r.empty) + '</p></div>';
+    if (!c) return '';
     var f = c.fields, k = v.recap(), g = c.changes, L = w.labels, list = [[L.name, [f.firstname, f.lastname].filter(Boolean).join(' ')], [L.phone, f.phone], [L.email, f.email]];
     if (c.by === 'form') {
       list.push([L.total, '$' + Number(f.total_debt).toLocaleString('en-US')], [L.range, g.chat_debt_range]);
@@ -236,38 +243,36 @@
     var w = W().rules, t = v.win.MF.test.chat(), small = v.device === 'phone', bySelf = v.chat.by === 'page', s;
     var list = [[t.asked, w.asked], [t.touched, w.touched], [small, w.small]];
     s = v.chat.by === 'visitor' ? w.byVisitor : bySelf ? w.opened : t.touched ? w.stayTouched : small ? w.staySmall : t.asked ? w.opened : w.waiting;
-    return '<div class="pt-card"><h3>' + esc(w.title) + '</h3><ul class="pt-lights">' + list.map(function (x) { return '<li class="' + (x[0] ? 'on' : '') + '">' + esc(x[1]) + '</li>'; }).join('') + '</ul><p class="pt-say">' + esc(s) + '</p></div>';
+    return '<div class="pt-card pt-lead"><h3>' + esc(w.title) + '</h3><ul class="pt-lights">' + list.map(function (x) { return '<li class="' + (x[0] ? 'on' : '') + '">' + esc(x[1]) + '</li>'; }).join('') + '</ul><p class="pt-say">' + esc(s) + '</p></div>';
   }
   function called(v) { return v.called ? '<div class="pt-card pt-card--on"><p>' + esc(fill(W().ui.called, { n: v.called, s: v.win.MF.test.camp.utm_source || v.mode === 'thanks' ? source(v).name : W().sources.none.name })) + '</p></div>' : ''; }
+  /* the card with the buttons (pt-lead) comes first on a small screen, the rest follows the website */
   var PANELS = {
     visit: function (v) {
-      var w = W().visit, at = v.isThanks() ? (v.chat.done ? 4 : 3) : v.crm && v.crm.by === 'chat' && v.chat.done ? 4 : v.path && v.page().type === 'landing' ? 1 : 1, s;
-      if (at === 1 && (v.busy || v.typing || v.chat.log.length)) at = 2;
-      s = w.steps[at];
-      return '<ol class="pt-strip">' + w.steps.map(function (x, i) { return '<li class="' + (i < at ? 'done' : i === at ? 'on' : '') + '">' + esc(x.name) + '</li>'; }).join('') + '</ol><div class="pt-card"><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p>' +
+      var w = W().visit, at = v.isThanks() ? (v.chat.done ? 4 : 3) : v.crm && v.crm.by === 'chat' && v.chat.done ? 4 : v.busy || v.typing || v.chat.log.length ? 2 : 1, s = w.steps[at];
+      return '<ol class="pt-strip">' + w.steps.map(function (x, i) { return '<li class="' + (i < at ? 'done' : i === at ? 'on' : '') + '">' + esc(x.name) + '</li>'; }).join('') + '</ol><div class="pt-card pt-lead"><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p>' +
         (v.busy ? '<p class="pt-say">' + esc(w.playing) + '</p>' : (s.buttons || []).map(function (b, i) { return btn(b[0], b[1], !i); }).join('')) + '</div>' + called(v) + record(v);
     },
     phone: function (v) {
-      var w = W().phone, s = source(v), n = v.win.MF.test.phone(), p = v.page().phones || {};
-      return '<div class="pt-card pt-card--on"><h3>' + esc(v.isThanks() ? w.kept : fill(w.came, { s: s.name })) + '</h3><p class="pt-big">' + esc(n) + '</p><p>' + esc(v.isThanks() ? w.keptText : s.why) + '</p>' + btn(v.isThanks() ? 'back' : 'thanks', v.isThanks() ? w.back : w.toThanks) + '</div>' + called(v) +
-        (v.isThanks() ? '' : '<div class="pt-card"><h3>' + esc(w.list) + '</h3>' + rows(['google', 'meta', 'bing', 'default'].map(function (k) { return [W().sources[k === 'default' ? 'none' : k].name, p[k]]; })) + '</div>');
+      var w = W().phone, s = source(v), th = v.isThanks();
+      return '<div class="pt-card pt-lead"><h3>' + esc(th ? w.kept : fill(w.came, { s: s.name })) + '</h3><p class="pt-big">' + esc(v.win.MF.test.phone()) + '</p><p>' + esc(th ? w.keptText : s.why) + '</p>' + btn(th ? 'back' : 'thanks', th ? w.back : w.toThanks) + '</div>' + called(v);
     },
-    formchat: function (v) { return (v.isThanks() ? '<div class="pt-card"><p>' + esc(W().formchat.sent) + '</p></div>' : lights(v)) + called(v) + (v.busy ? '<p class="pt-say">' + esc(W().visit.playing) + '</p>' : v.isThanks() ? '' : '<div class="pt-card"><p>' + esc(W().formchat.doit) + '</p>' + btn('fill', W().formchat.fill) + btn('chat', W().formchat.chat) + '</div>') + record(v); },
+    formchat: function (v) { return (v.isThanks() ? '<div class="pt-card pt-lead"><p>' + esc(W().formchat.sent) + '</p></div>' : lights(v)) + called(v) + (v.busy ? '<p class="pt-say">' + esc(W().visit.playing) + '</p>' : v.isThanks() ? '' : '<div class="pt-card"><p>' + esc(W().formchat.doit) + '</p>' + btn('fill', W().formchat.fill) + btn('chat', W().formchat.chat) + '</div>') + record(v); },
     thanks: function (v) {
       var w = W().thanks, st = v.chat, t = st.done ? w.done : st.log.length ? w.talking : w.waiting;
-      return '<div class="pt-card"><h3>' + esc(t[0]) + '</h3><p>' + esc(t[1]) + '</p>' + (v.busy ? '' : st.done ? btn('again', w.again) : btn('chat', w.play, 1)) + '</div>' + called(v) + record(v);
+      return '<div class="pt-card pt-lead"><h3>' + esc(t[0]) + '</h3><p>' + esc(t[1]) + '</p>' + (v.busy ? '' : st.done ? btn('again', w.again) : btn('chat', w.play, 1)) + '</div>' + called(v) + record(v);
     },
     campaigns: function (v) {
-      var w = W().campaigns, home = homeOf(v.path), menu = S().menus[home] || {}, pg = v.page();
-      return '<div class="pt-card pt-card--on"><h3>' + esc(w.names[home]) + '</h3><p>' + esc(home === '/' ? w.ordinary : w.inside) + '</p></div><div class="pt-card"><h3>' + esc(w.menu) + '</h3><ul class="pt-menu"><li>' + btn('go:' + home, w.home) + '</li>' +
-        Object.keys(menu).map(function (k) { return '<li class="' + (menu[k] === v.path ? 'on' : '') + '">' + btn('go:' + menu[k], k) + '<small>' + esc((S().pages[menu[k]] || {}).heading || '') + '</small></li>'; }).join('') + '</ul></div>';
+      var w = W().campaigns, home = homeOf(v.path), menu = S().menus[home] || {};
+      return '<div class="pt-card pt-lead"><h3>' + esc(w.menu) + '</h3>' + pages([[home, w.home]].concat(Object.keys(menu).map(function (k) { return [menu[k], k]; })), v.path) + '</div>';
     },
     originals: function (v) {
-      var w = W().originals, pg = v.page(), o = pg.canonical;
-      return '<div class="pt-card"><h3>' + esc(w.visitor) + '</h3><p>' + esc(fill(o ? w.visitorVariant : w.visitorOriginal, { h: pg.heading, c: W().campaigns.names[homeOf(v.path)] })) + '</p></div>' +
-        '<div class="pt-card pt-card--on"><h3>' + esc(w.google) + '</h3><p>' + esc(fill(o ? w.googleVariant : w.googleOriginal, { o: o === '/' ? w.homeName : (S().pages[o] || {}).heading })) + '</p><code class="pt-code">' + esc('<link rel="canonical" href="' + S().host + (o || v.path) + '">') + '</code>' + (o ? btn('go:' + o, w.see) : '') + '</div>';
+      var w = W().originals, pg = v.page(), o = pg.canonical, all = S().pages, top = o || v.path;
+      return '<div class="pt-card pt-lead"><h3>' + esc(w.google) + '</h3><p>' + esc(fill(o ? w.googleVariant : w.googleOriginal, { o: o === '/' ? w.homeName : (all[o] || {}).heading })) + '</p><code class="pt-code">' + esc('<link rel="canonical" href="' + S().host + top + '">') + '</code></div>' +
+        '<div class="pt-card"><h3>' + esc(w.versions) + '</h3>' + pages([[top, w.original]].concat(Object.keys(all).filter(function (u) { return all[u].canonical === top; }).map(function (u) { return [u, W().campaigns.names[homeOf(u)]]; })), v.path) + '</div>';
     }
   };
+  function pages(list, on) { return '<ul class="pt-menu">' + list.map(function (x) { return '<li class="' + (x[0] === on ? 'on' : '') + '">' + btn('go:' + x[0], x[1]) + '</li>'; }).join('') + '</ul>'; }
   /* the website inside another simulation (media.js): that page supplies the panel */
   PANELS.media = function (v) { return v.side(v); };
   H.xl.visit = { Visit: Visit, record: record, btn: btn };
@@ -302,36 +307,38 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-pt]'); if (!b) return;
-    var page = b.closest('.pt'), v = page && page.__visit; if (!v) return;
+    var far = b.closest('.pt-map'), page = far ? document.querySelector('.pt[data-proto]') : b.closest('.pt'), v = page && page.__visit; if (!v) return;
     run(v, b.getAttribute('data-pt'));
+    if (far) { if (innerWidth < 1200) H.close(); return; }   /* chosen in the drawer, which covers the page on a small screen */
     if (b.closest('.pt-pick')) page.querySelectorAll('.pt-pick [data-pt]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
     if (!b.closest('.pt-stage') && v.root.getBoundingClientRect().top > innerHeight * 0.45) v.root.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   /* ---- the pages ---- */
-  function pick(list, on) { return '<div class="pt-pick">' + list.map(function (x, i) { return '<button type="button" class="pt-opt" data-pt="' + esc(x[0]) + '" aria-pressed="' + (i === on) + '"><b>' + esc(x[1]) + '</b>' + (x[2] ? '<span>' + esc(x[2]) + '</span>' : '') + '</button>'; }).join('') + '</div>'; }
-  function grid(w) {
-    var m = S().menus, order = w.order, cols = Object.keys(m['/']);
-    return '<div class="pt-scroll"><table class="pt-grid"><thead><tr><th>' + esc(w.corner) + '</th>' + cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + order.map(function (h) {
-      return '<tr' + (h === '/' ? ' class="is-own"' : '') + '><th><button type="button" data-pt="go:' + h + '">' + esc(w.names[h]) + '</button></th>' + cols.map(function (c) {
-        var u = m[h][c], own = h !== '/' && !S().pages[u].canonical; return '<td' + (own ? ' class="is-shared"' : '') + '><button type="button" data-pt="go:' + u + '"' + (own ? ' aria-label="' + esc(w.shared + ': ' + S().pages[u].heading) + '"' : '') + '>' + esc(own ? w.shared : S().pages[u].heading) + '</button></td>';
-      }).join('') + '</tr>';
-    }).join('') + '</tbody></table></div><p class="xl-st__key">' + esc(w.key) + '</p>';
+  /* the drawer's list of all campaign pages; a dashed one opens the ordinary page */
+  H.xl.tabs.campaigns = function (w) {
+    var m = S().menus;
+    return [w.map, '<p>' + esc(w.key) + '</p><div class="pt-map">' + w.order.map(function (h) {
+      return '<h3>' + esc(w.names[h]) + '</h3><div><button type="button" data-pt="go:' + h + '">' + esc(w.home) + '</button>' + Object.keys(m[h]).map(function (c) {
+        var u = m[h][c], own = h === '/' || S().pages[u].canonical; return '<button type="button" data-pt="go:' + u + '"' + (own ? '' : ' class="is-shared" title="' + esc(w.shared) + '"') + '>' + esc(c) + '</button>';
+      }).join('') + '</div>';
+    }).join('') + '</div>'];
+  };
+  H.onDrawer(function (ref) { var el = ref && document.querySelector('.pt[data-proto]'); if (el && el.__visit && el.__visit.path) el.__visit.place(); });
+  function choices(key, w) {
+    var m = S().menus['/'];
+    if (key === 'campaigns') return w.order.map(function (h) { return ['go:' + h, w.names[h]]; });
+    if (key === 'originals') return [['go:/', w.homePick]].concat(Object.keys(m).map(function (k) { return ['go:' + m[k], k]; }));
+    return w.pick;
   }
-  function family(w) {
-    var by = {}, pg = S().pages; Object.keys(pg).forEach(function (u) { var o = pg[u].canonical; if (o) (by[o] = by[o] || []).push(u); });
-    return '<div class="pt-fam">' + ['/'].concat(Object.keys(S().menus['/']).map(function (k) { return S().menus['/'][k]; })).map(function (o, i) {
-      return '<details' + (i === 2 ? ' open' : '') + '><summary><b>' + esc(o === '/' ? w.homeName : pg[o].heading) + '</b> <span>' + esc(fill(w.count, { n: by[o].length })) + '</span></summary><div class="pt-tree"><button type="button" class="pt-orig" data-pt="go:' + o + '"><small>' + esc(w.original) + '</small>' + esc(pg[o].heading) + '</button><div class="pt-kids">' +
-        by[o].map(function (u) { return '<button type="button" data-pt="go:' + u + '"><small>' + esc(W().campaigns.names[homeOf(u)]) + '</small>' + esc(pg[u].heading) + '</button>'; }).join('') + '</div></div></details>';
-    }).join('') + '</div>';
-  }
+  /* one row of choices above a showcase; media.js uses it too */
+  H.xl.pick = function (attr, title, list) {
+    return '<div class="pt-pick" role="group" aria-label="' + esc(title) + '"><span>' + esc(title) + '</span>' + list.map(function (x, i) { return '<button type="button" class="pt-opt" ' + attr + '="' + esc(x[0]) + '" aria-pressed="' + !i + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>';
+  };
   function page(key) {
-    var w = W()[key], ui = W().ui, extra = key === 'campaigns' ? grid(w) : key === 'originals' ? family(w) : w.pick ? pick(w.pick, 0) : '';
-    return '<div class="xl-page xl-page--wide"><p class="xl-eyebrow">' + esc(w.eyebrow) + '</p><h1>' + w.title + '</h1><p class="lead">' + w.lede + '</p><div class="pt" data-proto="' + key + '">' +
-      (w.pickTitle ? '<h2 class="pt-h">' + esc(w.pickTitle) + '</h2>' : '') + extra + '<div class="pt-stage"></div><p class="xl-st__key">' + esc(ui.safe) + '</p></div>' +
-      '<div class="xl-prose"><h2>' + esc(ui.how) + '</h2></div><div class="xl-grid pt-how">' + w.how.map(function (x, i) { return '<div class="xl-card"><span class="xl-tag">' + (i + 1) + '</span><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div>'; }).join('') + '</div>' +
-      '<div class="xl-prose"><h2>' + esc(ui.why) + '</h2><p>' + w.why + '</p>' + (w.note ? '<p class="xl-st__note">' + w.note + '</p>' : '') + '<p><a href="' + esc(S().host + w.live) + '" target="_blank" rel="noopener">' + esc(ui.live) + '</a> <span class="pt-mute">' + esc(ui.liveNote) + '</span></p></div>' +
-      (w.shot ? H.xl.shot(w.shot, w.shotText) + '<p class="xl-st__key">' + esc(w.shotText) + '</p>' : '') + H.xl.next(w.next) + '</div>';
+    var w = W()[key], list = choices(key, w);
+    return '<div class="xl-page xl-page--wide">' + H.xl.head(esc(w.title), esc(w.lede), H.xl.opener('more:' + key, window.HUB_DATA.words.about)) + '<div class="pt" data-proto="' + key + '">' + (list ? H.xl.pick('data-pt', w.pickTitle, list) : '') +
+      '<div class="pt-stage"></div><p class="xl-st__key">' + esc(W().ui.safe) + '</p></div>' + H.xl.foot(w.route) + '</div>';
   }
   function start() {
     document.querySelectorAll('.pt[data-proto]').forEach(function (el) {

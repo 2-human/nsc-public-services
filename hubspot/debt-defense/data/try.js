@@ -1,5 +1,6 @@
-/* Words for the working prototypes (proto.js). Plain language for people outside marketing.
- * House rules: North Star voice (no em dashes, no exclamation points, American spelling). The person is invented. */
+/* Words for the working prototypes (proto.js), in plain language for people outside marketing. House rules: data/content.js.
+ * `about` is what "How this works" opens in the drawer. The chat scripts are the demo account's own: never reword them here.
+ * The person is invented. */
 (function () {
   var D = window.HUB_DATA = window.HUB_DATA || {};
   D.tryit = {
@@ -7,10 +8,9 @@
 
     ui: {
       screen: 'Screen size', desktop: 'Computer', phone: 'Phone', office: 'Office hours', open: 'Office open', closed: 'Office closed', reset: 'Start over',
-      frame: 'Demo website', how: 'How it works', why: 'Why it matters', live: 'Open this page on the real demo website',
-      liveNote: 'It is a live site connected to HubSpot. If you send its form, use invented details.',
-      safe: 'This is a working copy of the website. Click, scroll and type in it as you like. Nothing you enter leaves your browser.',
-      called: 'This tap would call {n}. The firm would know the caller came from: {s}.'
+      frame: 'Demo website', live: 'Open this page on the demo website', liveNote: 'That copy is connected to HubSpot, so please use made-up details if you send its form.',
+      safe: 'A working copy of the website. Nothing you enter leaves your browser.',
+      called: 'This tap would call {n}. The firm would know that the caller came from: {s}.'
     },
 
     /* the invented visitor the prototype plays */
@@ -25,20 +25,19 @@
     },
 
     sources: {
-      google: { name: 'Google ad', why: 'Google visitors see the Google number. When it rings, the firm knows a Google ad paid for the call.' },
+      google: { name: 'Google ad', why: 'Calls to this number came from a Google ad.' },
       adwords: { name: 'Google ad' },   /* HubSpot's own label for Google Ads */
-      facebook: { name: 'Facebook ad', why: 'Facebook and Instagram visitors see their own number, so those calls are counted apart from Google.' },
+      facebook: { name: 'Facebook ad', why: 'Facebook and Instagram share this number, so their calls are counted apart from Google\'s.' },
       meta: { name: 'Facebook or Instagram ad' },
-      bing: { name: 'Bing ad', why: 'Bing visitors see a third number. Small channels often look worthless until their calls are counted.' },
-      none: { name: 'No ad', why: 'Someone who typed the address or found the page on their own sees the page\'s standard number.' }
+      bing: { name: 'Bing ad', why: 'Bing has a number of its own. Few visitors come from there, and their calls are easy to overlook.' },
+      none: { name: 'No ad', why: 'This is the page\'s standard number, for people who typed the address or found the page themselves.' }
     },
 
     /* the form's own questions, as the website sends them in its recap */
     questions: { total_debt: 'Total debt', debt_count: 'How many debts do you have?', debt_types: 'What types of debt do you have?', debt_stage: 'What stage is your debt at?', debt_security: 'Is your debt secured or unsecured?', state: 'State' },
     labels: { name: 'Name', phone: 'Phone', email: 'Email', total: 'Total debt', range: 'Debt range', count: 'Debts', types: 'Type', stage: 'Situation', security: 'Secured', state: 'State', note: 'Their note', source: 'Came from', page: 'Page', dialed: 'Number shown' },
     record: {
-      title: 'What HubSpot knows', empty: 'Nothing about this visitor yet.', typing: 'Still nothing. The answers are on the page only, until the visitor sends them.', sending: 'The form is on its way.',
-      saved: 'Now in HubSpot',
+            saved: 'Now in HubSpot',
       afterForm: ['A lead was created in Intake, stage "New lead"', 'A task was created: call this person now, due in 5 minutes'],
       afterChat: ['The chat answers were saved on the contact', 'A lead was created in Intake, stage "New lead"', 'A task was created: call this person now, due in 5 minutes']
     },
@@ -46,7 +45,7 @@
     rules: {
       title: 'What the page is watching', asked: 'On the page for 5 seconds, or scrolled down a little', touched: 'Started the form or tapped the phone number', small: 'On a phone',
       waiting: 'Chat: waiting.', opened: 'Chat: opened by itself, once for this visit.', byVisitor: 'Chat: opened by the visitor.',
-      stayTouched: 'Chat: stays closed. This visitor is already on the way to contacting the firm.', staySmall: 'Chat: stays closed. On a small screen it would cover the page. The visitor can still tap the icon.'
+      stayTouched: 'Chat: stays closed, because the visitor is already getting in touch.', staySmall: 'Chat: stays closed, because it would cover a small screen. The visitor can still tap the icon.'
     },
 
     /* the two chat scripts of the demo account, word for word (website/chat.md) */
@@ -82,93 +81,67 @@
     },
 
     visit: {
-      route: '/try/visit', live: '/debt-lawsuit-respond-on-time?utm_source=google', eyebrow: 'Try the website · 1 of 6',
-      title: 'One visit, from the ad to the <em>first call</em>',
-      lede: 'Be the visitor. Jordan was handed court papers on Friday, went looking for help and clicked an ad. Follow the visit below, or let the page play it for you and watch what the firm learns.',
-      pickTitle: 'Which ad did Jordan click?',
-      pick: [['src:google', 'Google ad', 'Sued by a creditor? You have a deadline to answer.'], ['src:meta', 'Facebook ad', 'Court papers do not have to mean judgment.'], ['src:bing', 'Bing ad', 'Served with a debt lawsuit? Talk to an attorney.']],
-      start: '/debt-lawsuit-respond-on-time?utm_source=google&utm_medium=cpc&utm_campaign=sued', playing: 'Playing. Watch the page on the left.',
+      route: '/try/visit', live: '/debt-lawsuit-respond-on-time?utm_source=google', title: 'One whole visit',
+      lede: 'Jordan was handed court papers on Friday and has just clicked an ad. Use the page the way Jordan would, or let it play by itself.',
+      pickTitle: 'The ad was on', pick: [['src:google', 'Google'], ['src:meta', 'Facebook'], ['src:bing', 'Bing']],
+      start: '/debt-lawsuit-respond-on-time?utm_source=google&utm_medium=cpc&utm_campaign=sued', playing: 'Playing. Watch the page.',
       steps: [
-        { name: 'Ad', title: 'The ad', text: 'Pick an ad above.' },
-        { name: 'Page', title: 'A page about their exact problem', text: 'The ad promised help with a lawsuit, so the page talks about lawsuits and nothing else. The phone number belongs to this ad. After a few seconds, a chat offers help.', buttons: [['fill', 'Fill in and send the form for me'], ['chat', 'Use the chat for me instead']] },
-        { name: 'Form or chat', title: 'Two ways to answer the same questions', text: 'Some people like forms, others would rather chat. Both ask about the debt first and the contact details last.', buttons: [['fill', 'Finish the form for me'], ['chat', 'Finish the chat for me']] },
-        { name: 'Thank you', title: 'The visit is not over', text: 'The page repeats what Jordan sent. In a few seconds a chat offers to check the answers, so a wrong one is fixed before the call.', buttons: [['chat', 'Answer the chat for me']] },
-        { name: 'Call', title: 'Ready for the call', text: 'The person who calls Jordan already knows the situation, the amount, the state and which ad worked. Nobody typed it in.', buttons: [['reset', 'Play it again']] }
+        { name: 'Ad', title: '', text: '' },
+        { name: 'Page', title: 'The page the ad opened', text: 'It is about debt lawsuits, like the ad, and the phone number belongs to this ad. A chat opens after a few seconds.', buttons: [['fill', 'Fill in the form for me'], ['chat', 'Use the chat for me']] },
+        { name: 'Form or chat', title: 'The form or the chat', text: 'Both start with the debt and ask for contact details at the end.', buttons: [['fill', 'Finish the form for me'], ['chat', 'Finish the chat for me']] },
+        { name: 'Thank you', title: 'After the form', text: 'The page shows Jordan the answers. In a few seconds a chat asks whether they are right.', buttons: [['chat', 'Answer the chat for me']] },
+        { name: 'Call', title: 'Time to call Jordan', text: 'The record below arrived with the inquiry, including the ad. Whoever calls can read it before dialing.', buttons: [['reset', 'Play it again']] }
       ],
-      how: [['The ad and the page match', 'Each ad leads to a page about the problem it named. People stay when the page sounds like their situation.'], ['The page collects, HubSpot remembers', 'Everything sent through the form or the chat lands on one record, together with the ad and the page it came from.'], ['The team gets a task', 'HubSpot creates the lead and a call task due in five minutes. The person at the desk sees who to call and why.']],
-      why: 'People in this situation often contact more than one firm. The one that calls first, already knowing the story, has the advantage.',
-      shot: 'leads-now', shotText: 'The list the intake team works from in HubSpot: new leads to call within five minutes.',
-      next: [['/try/phone', 'Next: the right phone number'], ['/journey/sued', 'Follow a client all the way to court']]
+      about: ['Each ad opens a page about the problem it mentions, because people are more likely to stay on a page that describes their own situation.', 'Whatever the visitor sends, through the form or the chat, is saved on one HubSpot record together with the ad and the page. HubSpot then creates a lead and a call task that is due in five minutes.', 'People with court papers often contact more than one firm. You have a better chance if you call first and already know the story.'],
+      shot: 'leads-now', shotText: 'The list your intake team would work from.'
     },
 
     phone: {
-      route: '/try/phone', live: '/debt-lawsuit-respond-on-time?utm_source=bing', eyebrow: 'Try the website · 2 of 6',
-      title: 'The phone number <em>changes</em> with the ad',
-      lede: 'Many people call instead of filling in a form, and a call normally leaves no trace of the ad that caused it. So the page shows each visitor a number that belongs to their ad. Pick where the visitor came from and look at the number at the top of the page.',
-      pickTitle: 'Where did the visitor come from?',
-      pick: [['src:google', 'Google ad'], ['src:meta', 'Facebook or Instagram ad'], ['src:bing', 'Bing ad'], ['src:none', 'No ad', 'Typed the address']],
+      route: '/try/phone', live: '/debt-lawsuit-respond-on-time?utm_source=bing', title: 'Phone number by ad',
+      lede: 'Choose where the visitor came from and look at the number at the top of the page.',
+      pickTitle: 'The visitor came from', pick: [['src:google', 'Google'], ['src:meta', 'Facebook or Instagram'], ['src:bing', 'Bing'], ['src:none', 'No ad']],
       start: '/debt-lawsuit-respond-on-time?utm_source=google&utm_medium=cpc&utm_campaign=sued',
-      came: 'Came from: {s}', kept: 'Still the same number', keptText: 'The page remembers the number for 24 hours, so the thank-you page shows it again. A call made after the form is still counted for the right ad.', back: 'Back to the page', toThanks: 'Go to the thank-you page', list: 'This page\'s numbers',
-      how: [['The ad leaves a label', 'When someone clicks an ad, its web address carries a short label, such as "google". You can see it in the address bar above.'], ['The page reads the label', 'It swaps in the matching number everywhere on the page: the header, the form and every call button.'], ['The number is remembered', 'For 24 hours the visitor keeps the same number, and it is saved with the form too.']],
-      why: 'Without this, phone calls look like they came from nowhere, and the budget goes to whichever ad gets the most clicks. With it, you can see which ads make the phone ring.',
-      note: 'The numbers here are samples (555) and do not ring. In a live setup each one is a real line that forwards to your team. On this page the standard number is the same as the Google one. Give it a number of its own if you want to count those callers apart.',
-      shot: 'dash-intake', shotText: 'The intake dashboard in HubSpot, with inquiries counted by the ad source they came from (sample data).',
-      next: [['/try/form-chat', 'Next: form and chat together']]
+      came: 'Came from: {s}', kept: 'Still the same number', keptText: 'The page remembers it for 24 hours, so a call made after the form is counted for the right ad too.', back: 'Back to the page', toThanks: 'Go to the thank-you page',
+      about: ['Many people call instead of filling in the form, and a phone call doesn\'t say which ad it came from. That is why each ad source has a number of its own here.', 'When someone clicks an ad, the web address carries a label such as "google". The page reads it and shows the matching number in the header, the form and every call button. The number is saved with the form as well.', 'Without this, your calls look as if they came from nowhere, and the budget drifts toward whichever ad gets the most clicks.'],
+      note: 'These are 555 sample numbers and they don\'t ring. In your setup each one is a real line that forwards to your team. On this page the standard number is the one Google visitors see. You can give it a number of its own to count those callers separately.',
+      shot: 'dash-intake', shotText: 'Inquiries by ad source in HubSpot, with sample data.'
     },
 
     formchat: {
-      route: '/try/form-chat', live: '/debt-lawsuit-respond-on-time', eyebrow: 'Try the website · 3 of 6',
-      title: 'A chat that knows when to <em>stay quiet</em>',
-      lede: 'The page has a form and a chat, and they never compete. The chat offers help to someone who is only reading. It keeps out of the way of someone who has started the form or is about to call. Pick a kind of visitor and watch.',
-      pickTitle: 'What is the visitor doing?',
-      pick: [['scene:read', 'Only reading', 'Scrolls, but contacts nobody'], ['scene:form', 'Starting the form', 'Presses "continue"'], ['scene:call', 'About to call', 'Taps the phone number'], ['scene:small', 'Reading on a phone', 'Small screen']],
-      doit: 'Or go on from here:', fill: 'Fill in and send the form', chat: 'Use the chat', sent: 'The form was sent. On this page a different chat takes over. It is the next prototype.',
-      how: [['It waits first', 'The chat opens after 5 seconds, or as soon as the visitor scrolls down a little. It does this once per visit.'], ['It watches for a decision', 'Touching the form or tapping the phone number tells the page that the visitor has chosen a way to get in touch. The chat stays closed.'], ['It respects small screens', 'On a phone the chat never opens by itself. During office hours a call button appears at the bottom instead.']],
-      why: 'A chat that jumps in front of a half-finished form costs you the form. A chat that never speaks up misses the people who would have left without a word. This setup is made to keep both.',
-      note: 'The chat asks the same questions as the form, in the same order: the situation first, the contact details last. HubSpot keeps the answers once the visitor gives an email address.',
-      next: [['/try/thank-you', 'Next: the thank-you chat']]
+      route: '/try/form-chat', live: '/debt-lawsuit-respond-on-time', title: 'Form and chat together',
+      lede: 'The chat offers help to people who are only reading. Choose a visitor and see what it does.',
+      pickTitle: 'This visitor', pick: [['scene:read', 'Is only reading'], ['scene:form', 'Starts the form'], ['scene:call', 'Taps the phone number'], ['scene:small', 'Is on a phone']],
+      doit: 'Or go on from here:', fill: 'Fill in and send the form', chat: 'Use the chat', sent: 'The form was sent. A different chat takes over on this page, and you can try it in the next prototype.',
+      about: ['The chat opens after 5 seconds, or sooner if the visitor scrolls down a little. It does this once per visit.', 'If the visitor has started the form or tapped the phone number, the chat stays closed. We don\'t want it to interrupt someone who is already getting in touch. On a phone it never opens by itself, and during office hours a call button sits at the bottom of the screen.', 'The chat asks the same questions as the form and also starts with the situation. HubSpot keeps the answers once the visitor gives an email address.']
     },
 
     thanks: {
-      route: '/try/thank-you', live: '/debt-lawsuit-respond-on-time', eyebrow: 'Try the website · 4 of 6',
-      title: 'After the form, a chat that <em>checks the answers</em>',
-      lede: 'Most websites say "thank you" and stop. Here, a chat shows the visitor what they sent and asks if it is right. Jordan has just sent the form. Wait five seconds for the chat, or let the page play it, and watch the record on the right change.',
-      waiting: ['The form has just been sent', 'The chat opens after 5 seconds. Someone who taps the phone number first is left alone.'],
-      talking: ['The chat is checking the answers', 'Choose "Update my answers" to correct something. Each correction replaces the old answer in HubSpot.'],
-      done: ['Ready for the call', 'Corrected answers show the old value crossed out. The note is saved too, so whoever calls has the latest story.'],
+      route: '/try/thank-you', live: '/debt-lawsuit-respond-on-time', title: 'Thank-you chat',
+      lede: 'Jordan has just sent the form. Five seconds later, a chat asks whether the answers are right.',
+      waiting: ['The chat is about to open', 'It waits 5 seconds. If Jordan taps the phone number first, it stays closed.'],
+      talking: ['Jordan checks the answers', 'Choose "Update my answers" to correct one. The new answer goes to HubSpot.'],
+      done: ['The record is up to date', 'Old answers are crossed out, and Jordan\'s note is saved with them.'],
       play: 'Answer the chat for me', again: 'Play it again',
-      how: [['It shows what was sent', 'The answers come from the form, so the visitor does not have to repeat anything.'], ['It fixes mistakes', 'If something changed or was wrong, a few taps correct it. The new answer replaces the old one on the record.'], ['It sets the right expectation', 'When the office is open, the chat hands over to a person. When it is closed, it says when the call will come. Switch the office hours above the page to see both.']],
-      why: 'The minutes after a form is sent are when people are most willing to talk. This uses them to correct the facts, collect one more detail and tell the person what happens next.',
-      note: 'In the demo account the chat runs with these exact words. The handover to a person needs your team connected to the inbox, which we set up at launch.',
-      next: [['/try/campaigns', 'Next: campaign pages and their neighbors']]
+      about: ['People mistype an amount or pick the wrong stage. Here they see what they sent and can fix it with a few taps before anyone calls. The new answer replaces the old one in HubSpot.', 'During office hours the chat hands over to a person. After hours it says when the call will come. The switch above the page shows you both versions.', 'The demo account runs this chat with exactly these words. Handing over to a person needs your team connected to the inbox, which we set up at launch.']
     },
 
     campaigns: {
-      route: '/try/campaigns', live: '/respond', eyebrow: 'Try the website · 5 of 6',
-      title: 'Every campaign gets its own <em>small website</em>',
-      lede: 'An ad usually leads to one page with no way to look around. Here, each campaign page is surrounded by its neighbors: pages for the other kinds of debt, written in the same tone. A visitor who clicked "Respond in time" can look at medical debt or garnishment and stay inside "Respond in time". Click any cell.',
-      start: '/respond', corner: 'Campaign', home: 'Home', menu: 'Where this page\'s menu leads', inside: 'The menu on this page only leads to pages of this campaign, or to the ordinary page where the campaign has none of its own.', ordinary: 'The ordinary website, for people who arrive without an ad.',
-      key: 'Each row is one campaign, each column one kind of debt. The first row is the ordinary website. A dashed cell means the campaign has no page of its own there, so it opens the ordinary page at the top of that column. The black cell is the page you are looking at.',
-      shared: 'Uses the ordinary page',
+      route: '/try/campaigns', live: '/respond', title: 'Campaign pages',
+      lede: 'There are seven campaigns. Each has its own message, and pages for the different kinds of debt.',
+      pickTitle: 'Campaign', start: '/respond', corner: 'Campaign', home: 'Home', menu: 'Pages in this menu', map: 'All pages',
+      key: 'Choose any page and it opens beside this list. The ordinary website is for people who arrive without an ad. A dashed button opens the ordinary page, because that campaign has none of its own there.',
+      shared: 'Ordinary page',
       order: ['/', '/respond', '/fight-back', '/demand-proof', '/stop', '/make-them-pay', '/rights', '/reduce'],
       names: { '/': 'Ordinary website', '/respond': 'Respond in time', '/fight-back': 'Fight back', '/demand-proof': 'Make them prove it', '/stop': 'Stop the calls', '/make-them-pay': 'They broke the rules', '/rights': 'Know your rights', '/reduce': 'You may owe less' },
-      how: [['The row is the message', 'Each campaign has one idea, such as "you have a deadline" or "make them prove it". It has a home page and landing pages that carry the idea.'], ['The column is the problem', 'Harassment, a lawsuit, credit cards, payday loans, medical bills or garnishment.'], ['The menu keeps them together', 'Home and Services lead to the same campaign\'s pages. The label from the ad travels along, so the phone number stays right.']],
-      why: 'People with debt problems rarely have only one. If the page they land on is close but not quite right, the right one is a click away, and the message they responded to stays the same.',
-      next: [['/try/originals', 'Next: many pages, one original']]
+      about: ['An ad usually leads to a single page with no way to look around. Here, someone who clicked "Respond in time" can open the menu and read about medical debt or garnishment without leaving that campaign.', 'Many people have more than one kind of debt, and the first page they see may not be the best match. The label from the ad goes with them from page to page, so the phone number stays right.']
     },
 
     originals: {
-      route: '/try/originals', live: '/debt-lawsuit-respond-on-time', eyebrow: 'Try the website · 6 of 6',
-      title: 'Many pages for ads, <em>one</em> page for Google',
-      lede: 'Five pages about debt lawsuits are useful for ads. In search results they would compete with each other. So every campaign page carries a quiet note for search engines: "the original is over there." Visitors never see the note. Open a family, click a page, and compare.',
-      start: '/debt-lawsuit-respond-on-time', original: 'The original', count: '{n} campaign versions', homeName: 'Home page',
-      visitor: 'What a visitor sees', google: 'What Google reads', see: 'Show me the original',
-      visitorVariant: 'The full page, "{h}", in the campaign "{c}". Its own headline, its own phone number and its own neighbors.', visitorOriginal: 'The ordinary page, "{h}". This is the one people find through a search.',
-      googleVariant: '"This page is a version of: {o}. Please list that one." The note is one line in the page\'s code:', googleOriginal: '"This is the original." The page points to itself:',
-      how: [['One original for each problem', 'The ordinary website has a page for each kind of debt, written for people who find it through a search.'], ['Versions point back to it', '39 campaign pages name their original: 32 landing pages and 7 campaign home pages.'], ['The credit adds up in one place', 'Links and visits that mention a version help its original, instead of being split over many similar pages.']],
-      why: 'You can test as many campaign pages as you like without hurting your place in search results. Add a page, try it, remove it. The ordinary website stays the one that ranks.',
-      note: 'Search engines treat the note as a strong hint, not an order. They almost always follow it when the pages are truly similar, as these are. The demo website itself is hidden from search engines, because the firm is invented.',
-      next: [['/media', 'Next: ads, social and messages'], ['/showcase', 'Follow a person through HubSpot'], ['/scope', 'What we would build']]
+      route: '/try/originals', live: '/debt-lawsuit-respond-on-time', title: 'One original for Google',
+      lede: 'Several ad pages cover the same problem. A line in their code tells Google which one to list.',
+      pickTitle: 'Pages about', start: '/debt-lawsuit-respond-on-time', original: 'The original', versions: 'Pages on this subject', homeName: 'Home page', homePick: 'Home',
+      google: 'What Google reads here', googleVariant: 'This page is a version of "{o}". Please list that one.', googleOriginal: 'This page is the original.',
+      about: ['Five pages about debt lawsuits are useful for ads, but they would compete with each other in search results. So each campaign page names its original, which is the ordinary page on that subject. Visitors don\'t see the note.', 'In the demo, 39 pages do this: 32 landing pages and 7 campaign home pages. You can add a page for a test and take it down later without affecting the one people find through a search.', 'Google treats the note as a strong hint and can decide otherwise, though it rarely does when the pages are this similar. The demo website itself is hidden from search engines, because the firm is invented.']
     }
   };
 })();
