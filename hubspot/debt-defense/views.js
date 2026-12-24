@@ -139,6 +139,29 @@
     }).join('') + '</ol><p class="xl-under">' + opener('guide:start', g.other) + '</p>', esc(g.sub));
   });
 
+  /* ---- announced to nsc.agency/events.js; names and rules: content/web/TRACKING.md in the nsc repo ---- */
+  var by = 'click', steps = {};
+  ['keydown', 'pointerdown'].forEach(function (t) { document.addEventListener(t, function () { by = t === 'keydown' ? 'keyboard' : 'click'; }, true); });
+  function name(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); }
+  function tell(action, details) { if (window.nscTrack) nscTrack(action, document.getElementById('app-main'), Object.assign({ interaction_method: by }, details)); }
+  /* a walkthrough reached step n of t. Each step counts once per visit; the one it opens on is the page view itself */
+  function reached(n, t, version) {
+    var path = here().path, k = path + ' ' + (version || ''), was = steps[k]; if (was == null || n > was) steps[k] = n;
+    if (was != null && n > was) tell(n === t ? 'complete' : 'progress', { component_type: 'walkthrough', component_name: name(path), element_type: 'step', element_position: n, element_value: version });
+  }
+  /* the simulations show their steps in a strip */
+  H.xl.arrived = function (el) {
+    var strip = el.querySelector('.pt-strip'), li = strip ? [].slice.call(strip.children) : [], pick = el.querySelector('.pt-pick [aria-pressed="true"][data-md]');
+    if (li.length) reached(li.findIndex(function (x) { return x.classList.contains('on'); }) + 1, li.length, pick ? pick.getAttribute('data-md').split(':')[1] : undefined);
+  };
+  H.xl.reached = reached;
+  /* a text somebody asked for. A stage is left out: choosing it is announced above */
+  var KINDS = { info: 'details', more: 'how_this_works', who: 'person', step: 'screen', guide: 'guide' };
+  function opened(ref) {
+    var i = ref.indexOf(':'), kind = KINDS[ref.slice(0, i)], id = ref.slice(i + 1), n = /^step:.*-(\d+)$/.exec(ref); if (!kind) return;
+    tell('open', { page_zone: 'overlay', component_type: 'drawer', component_name: kind, element_type: 'panel', element_name: name(n ? id.replace(/-\d+$/, '') : id), element_position: n ? +n[1] : undefined });
+  }
+
   /* ---- the drawer stays when a link opens another page ---- */
   var now = null, away = null, moved = false;   /* what it shows and on which page; what it showed when it was put away */
   function here() { var h = location.hash.replace(/^#/, '').split('?'); return { path: h[0] || H.config.home, query: new URLSearchParams(h[1] || '') }; }
@@ -157,14 +180,17 @@
     inside = !!a.closest('.app-drawer'); to = a.getAttribute('href').slice(1).split('?'); q = new URLSearchParams(to[1] || '');
     if (!docked()) { if (inside) now.path = to[0]; return; }   /* on a small screen it covers the page: it closes, and the icon brings the same text back */
     ref = inside || /^guide:/.test(now.ref) || (/^who:/.test(now.ref) && to[0] === here().path) ? now.ref : own(to[0], q.get('step'));
-    q.set('d', ref); e.preventDefault(); moved = true; location.hash = to[0] + '?' + q;
+    q.set('d', ref); q = '#' + to[0] + '?' + q; e.preventDefault(); moved = q !== location.hash; location.hash = q;
   });
   H.onDrawer(function (ref) {
+    if (ref && !moved && !(now && now.ref === ref)) opened(ref);   /* not when it only follows the page */
     if (ref) now = { ref: ref, path: here().path }; else { away = now; now = null; }
     var b = document.querySelector('.xl-guide'); if (b) b.setAttribute('aria-expanded', String(!!ref));
   });
   H.onRender(function () {
-    seen[here().path] = true;
+    var h = here(), j = D().journeys[h.path];
+    seen[h.path] = true;
+    if (j) reached(Math.min(j.steps.length, Math.max(1, parseInt(h.query.get('step'), 10) || 1)), j.steps.length);
     setTimeout(function () {   /* after the chassis has settled the drawer: links in it know the page they are on, and the keys belong to the page */
       if (now && isOpen() && now.path !== here().path && /^(info|guide):/.test(now.ref)) H.open(now.ref);
       if (now) now.path = here().path;

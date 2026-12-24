@@ -222,7 +222,7 @@
   V.panel = function () {
     if (!this.win || !this.win.MF || !this.win.MF.test) return;
     var html = PANELS[this.mode](this), side = this.q('.pt-side');
-    if (html !== this.panelHtml) { this.panelHtml = html; side.innerHTML = html; }
+    if (html !== this.panelHtml) { this.panelHtml = html; side.innerHTML = html; if (this.mode === 'visit') H.xl.arrived(side); }
   };
   function rows(list) { return '<dl class="pt-dl">' + list.filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + (r[2] ? '<s>' + esc(r[2]) + '</s> ' : '') + esc(r[1]) + '</dd>'; }).join('') + '</dl>'; }
   function btn(act, label, main) { return '<button type="button" class="pt-btn' + (main ? ' pt-btn--main' : '') + '" data-pt="' + act + '">' + esc(label) + '</button>'; }

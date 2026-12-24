@@ -229,12 +229,16 @@
     return [window.HUB_DATA.words.numbers, w.rows.map(function (r) { return '<h3>' + esc(r[0]) + '</h3><dl class="xl-sides xl-sides--n">' + [money(r[1]), r[2].toLocaleString('en-US'), r[3], r[4], money(r[1] / r[4])].map(function (v, i) { return '<div><dt>' + esc(w.head[i + 1]) + '</dt><dd>' + esc(v) + '</dd></div>'; }).join('') + '</dl>'; }).join('') + '<p class="md-fine">' + esc(w.sample) + '</p>'];
   };
   function on(el) { var key = el.getAttribute('data-media'); return { k: kinds[KIND[key]], s: el.__md, w: W()[key] }; }
+  function arrived(el) {   /* announces the step; a chat has no strip, so it counts from its first message to its last */
+    var o = on(el), n = o.s.at, t = el.getAttribute('data-media') === 'inbox' && o.w[o.s.path].script.length;
+    if (!t) H.xl.arrived(el); else if (!n || n === t) H.xl.reached(n, t, o.s.path);
+  }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-md]'), el = t && t.closest('.md'); if (!el || t.disabled) return;
     var m = t.getAttribute('data-md'), i = m.indexOf(':'), a = i < 0 ? m : m.slice(0, i), o = on(el);
     if (a !== 'play' && a !== 'set') o.s.run = (o.s.run || 0) + 1;
     if (a === 'pick') el.querySelectorAll('.pt-pick [data-md]').forEach(function (x) { x.setAttribute('aria-pressed', x === t); });
-    o.k.act(el, o.s, o.w, a, i < 0 ? '' : m.slice(i + 1));
+    o.k.act(el, o.s, o.w, a, i < 0 ? '' : m.slice(i + 1)); arrived(el);
     /* the button that was pressed is redrawn: keep the keyboard where it was */
     if (!document.contains(t)) { var f = [].filter.call(el.querySelectorAll('[data-md]'), function (x) { return x.getAttribute('data-md') === m; })[0] || el.querySelector('.md-stage .pt-btn--main') || el.querySelector('.md-stage .pt-btn'); if (f) f.focus({ preventScroll: true }); }
     var stage = el.querySelector('.md-stage'), top = stage.getBoundingClientRect().top; if (top < 0 && a !== 'set' && a !== 'page' && a !== 'move') stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -253,5 +257,5 @@
     var i = el.querySelector('[data-md-say="' + side + '"] input'); if (i) i.focus({ preventScroll: true });
   });
   H.ready(function () { Object.keys(KIND).forEach(function (k) { H.route(W()[k].route, function () { return page(k); }); }); });
-  H.onRender(function () { document.querySelectorAll('.md[data-media]').forEach(function (el) { if (el.__md) return; el.__md = {}; var o = on(el); o.k.start(o.s, o.w); o.k.draw(el, o.s, o.w); }); });
+  H.onRender(function () { document.querySelectorAll('.md[data-media]').forEach(function (el) { if (el.__md) return; el.__md = {}; var o = on(el); o.k.start(o.s, o.w); o.k.draw(el, o.s, o.w); arrived(el); }); });
 })();
